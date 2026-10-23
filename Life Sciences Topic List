@@ -1,0 +1,43 @@
+topics = ["DNA & RNA SYNTHESIS", "MEIOSIS", "GENETICS", "HUMAN EVOLUTION"]
+
+def operate_list(list_name, func):
+    return func(list_name)
+
+def pop_it(list_):
+    while True:
+        for i, topic in enumerate(list_, 1):
+            print(f"{i}. {topic}")
+        
+        delete_it = int(input("Enter option to delete topic: "))
+        if 1 <= delete_it <= len(list_):
+            list_.pop(delete_it - 1)
+        else:
+            print("Invalid number")
+            continue
+
+        delete_more = input("Do you want to delete more? (Yes/No): ").capitalize()
+        if "No" in delete_more:
+            break
+    return list_
+
+def add_to(list_):
+    while True:
+        for i, topic in enumerate(list_, 1):
+            print(f"{i}. {topic}")
+            
+        add_topic = input("Enter new topic: ").upper()
+        if add_topic in list_:
+            print("Topic already exist")
+            continue
+        else:
+            list_.append(add_topic)
+
+        add_more = input("Do you want to add more topics? (Yes/No): ").capitalize()
+        if "No" in add_more:
+            break
+    return list_
+
+# Now use it
+print(operate_list(topics, add_to))
+# or
+# print(operate_list(topics, pop_it))
