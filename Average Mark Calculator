@@ -1,0 +1,40 @@
+def tasks():
+	while True:
+		try:
+			assignment = float(input("Assignment: "))
+			project = float(input("Project: "))
+			case_study = float(input("Case Study: "))
+			return assignment,project,case_study
+		except ValueError:
+			print("Invalid input")
+def calc_average(allmarks):
+	total = sum(allmarks)/3
+	return total
+def exam():
+	while True:
+		try:
+			mark = float(input("Exam: "))
+			break
+		except ValueError:
+			print("Invalid input. Please try again")
+	return mark
+def final_mark(marks,exam_marks):
+	weight = (marks * (30/100)) + (exam_marks * (70/100))
+	return weight
+
+task_mark = tasks()
+average = calc_average(task_mark)
+examination = exam()
+results = final_mark(average,examination)
+print(f"Final Mark: {round(results,1)}")
+
+def determine_result():
+	if results >= 80:
+		return f"DISTINCTION"
+	if results >=50:
+		return "PASS"
+	else:
+		return "FAIL"
+	
+status = determine_result()
+print(status)
