@@ -1,0 +1,43 @@
+learners_dic = {
+    "jakedrill@naki.co.za": "Stroid808"
+}
+
+def register():
+    print("\nRegistration")
+    email = input("Enter your learner email: ").strip().lower()
+    if email in learners_dic:
+        print("Email already exists!")
+        return
+    
+    password = input("Create password: ")
+    learners_dic[email] = password
+    print(f"Registered {email} successfully!")
+
+def learner_login():
+    print("\nLogin")
+    while True:
+        email = input("Enter email: ").strip().lower()
+        if email not in learners_dic:
+            print("Wrong email. Please try again")
+            continue
+        while True:
+            password = input("Enter password: ")
+            if password == learners_dic[email]:
+                print(f"\nWelcome {email}!")
+                return email
+            else:
+                print("Wrong password. Please try again.")
+
+while True:
+    choice = input("\n1. Login  2. Register  3. Exit\nChoose: ")
+    
+    if choice == "1":
+        learner_login()
+    elif choice == "2":
+        register()
+    elif choice == "3":
+        print("Bye!")
+        break
+    else:
+        print("Invalid choice")
+				
