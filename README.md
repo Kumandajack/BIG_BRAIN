@@ -5,8 +5,7 @@ Kumanda Jack | Aspiring Systems Analyst |
 
 LinkedIn:
 https://www.linkedin.com/in/jack-kumanda-67008a337
-GitHub:github.com/Kumandajack/BIG_BRAIN
-Matric: APS 44 (38 excl. LO) | Maths Lit 87% | English 73% | Python Developer (Sololearn Oct 2026)
+GitHub:github.com/Kumandajack/BIG_BRAIN| Python Developer (Sololearn Oct 2026)
 
 #About Me
 Self-taught Python developer transitioning from Education to Information Technology. Passionate about building practical Information Systems for education. My strength in Maths Literacy (87%) translates to strong logical problem-solving — the core of Information Systems.
