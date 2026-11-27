@@ -1,0 +1,31 @@
+import time
+print("☆CLASS ACTIVITY☆")
+def time_taken(func):
+	def wrapper():
+		start = time.time()
+		func()
+		end = time.time()
+		duration = end - start
+		if duration <60:
+			print(f"\nYour quiz took {round(duration)} seconds.")
+	return wrapper
+
+@time_taken
+def quizzes():
+	mark = 0
+	q1 = input("\n1. What is DNA?: ").lower()
+	if 'hereditary' in q1 or 'protein' in q1 or 'deoxy' in q1 or 'nucleic' in q1:
+			mark += 1
+			print("\n☆CORRECT☆")
+	else:
+		mark += 0
+	q2 = input ("\n2. Define DNA Replication: ").lower()
+	if 'copy' in q2 or 'replicate' in q2 or 'semi' in q2:
+			mark +=1
+			print("☆CORECT☆")
+	else:
+		mark += 0
+	percent = str(round(mark/2 * 100)) +"%"
+	print(f"\nyou have scored {percent}")
+
+quizzes()
