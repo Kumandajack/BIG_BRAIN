@@ -1,0 +1,99 @@
+class Learner:
+	def __init__(self):
+		self.learners = {}
+	
+	def add_learner(self,name,grade,subject):
+		self.learners[name] = {"Name" : name, "Grade" : grade, "Subject" : subject}
+		print(f"{name} is added to dict")
+	
+	def show_all(self):
+		for learner in self.learners:
+			info = self. learners[learner]
+			print(f"""{info['Name']} 
+			Grade : {info['Grade']}
+			Subject : {info['Subject']}""")
+		
+	def find_learner(self,name):
+		if name in self.learners:
+			info = self.learners[name]
+			print(f""" {info['Name']}
+			Grade -> {info['Grade']}
+			Subject -> {info['Subject']}""")
+		else:
+			print(f"{name} not found")
+	
+	def delete_learner(self,name):
+	   if name in self.learners:
+	   		del self.learners[name]
+	   		print(f"{name} is deleted")
+	   else:
+	   	print("Name not found")
+
+	def update_learner(self,name,new_grade,new_subject):
+		if name in self.learners:
+			self.learners[name]['Grade'] = new_grade
+			self.learners[name]['Subject'] = new_subject
+			print(f"{name} is updated")
+		else:
+			print("Name not found")
+
+	def class_list(self):
+	      with open("Class_list.txt","w") as f:
+	       	for info in self.learners.values():
+	       		f.write(f"{info['Name']}\nGrade: {info['Grade']}\nSubject: {info['Subject']}\n")
+	      print("Saved")
+				
+	
+
+my_class = Learner()
+
+
+
+while True:
+	print("""MENU
+	1. ADD LEARNER
+	2. DELETE LEARNER
+	3. SEARCH LEARNER
+	4. UPDATE LEARNER
+	5. SHOW LIST
+	6. EXIT""")
+	enter_option = int(input("Enter only numbers 1 - 6 to choose: "))
+	if enter_option == 1:
+		while True:
+			name = input("Name: ")
+			grade = int(input("Grade: "))
+			subject = input("Subject: ")
+			my_class.add_learner(name,grade,subject)
+			print("\nPress ENTER to PROCEED or enter SPACE to EXIT")
+			x = input()
+			if x == " ":
+				break
+			print(f"\n{my_class.show_all()}\n")
+	
+	elif enter_option == 2:
+		print("Enter a blank space to exit")
+		while True:
+			print(f"\n{my_class.show_all()}\n")
+			deleting_learner = input("Search learner: ")
+			my_class.delete_learner(deleting_learner)
+			if deleting_learner == " ":
+				break
+	
+	elif enter_option == 3:
+			print ("Enter name to search")
+			search_learner = input("\n")
+			my_class.find_learner(search_learner)
+	
+	elif enter_option == 4:
+			name = input("Search learner: ")
+			new_grade = int(input("Enter new grade: "))
+			new_subject = input("Enter new subject: ")
+			my_class.update_learner(name,new_grade,new_subject)
+		
+	elif enter_option == 5:
+		my_class.show_all()
+	
+	elif enter_option == 6:
+		break
+
+my_class.class_list()
