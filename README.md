@@ -17,10 +17,7 @@ Self-taught Python developer transitioning from Education to Information Technol
 4. Life Sciences Topic List - Educational content manager
 
 #Skills
-Python | GitHub | Information Systems | Input Validation | Error Handling | System Design
-
-#Career Goal
-Higher Certificate in Information Systems (NQF 5) → Diploma in IT (NQF 6) → Systems Analyst specializing in EdTech for rural learners.
+Python | GitHub | Information Systems | Input Validation | Error Handling | System Design.
 
 #Connect With Me
 🔗 LinkedIn: https://www.linkedin.com/in/jack-kumanda-67008a337
